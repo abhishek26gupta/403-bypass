@@ -1,6 +1,16 @@
 # 🚀 403-Bypass Tool Usage Guide
 ### Check out my tools repo to know how I used this efficiently in bug hunting
 
+## Installation
+```bash
+git clone https://github.com/abhishek26gupta/403-bypass.git
+cd 403-bypass
+mv 403-bypass.sh /usr/bin/403-bypass
+chmod +x /usr/bin/403-bypass
+cd ..
+rm -rf 403-bypass
+```
+
 ## 📌 Usage
 
 ```bash
@@ -46,7 +56,7 @@
 Run a complete bypass suite against a single forbidden endpoint.
 
 ```bash
-./403-bypass.sh -u https://target.com/admin/secret --exploit
+403-bypass -u https://target.com/admin/secret --exploit
 ```
 
 ---
@@ -56,7 +66,7 @@ Run a complete bypass suite against a single forbidden endpoint.
 Have a list of 403 endpoints from your reconnaissance phase? Feed them all into the script.
 
 ```bash
-./403-bypass.sh -l urls.txt --exploit
+403-bypass -l urls.txt --exploit
 ```
 
 ---
@@ -66,7 +76,7 @@ Have a list of 403 endpoints from your reconnaissance phase? Feed them all into 
 If the endpoint requires an active session to test authorization flaws (IDOR/BOLA context), pass your Bearer token.
 
 ```bash
-./403-bypass.sh -u https://target.com/api/v1/users \
+403-bypass -u https://target.com/api/v1/users \
   -H "Authorization: Bearer eyJhbGciOiJIUz..." \
   --header
 ```
@@ -78,7 +88,7 @@ If the endpoint requires an active session to test authorization flaws (IDOR/BOL
 Inject specific session cookies into the bypass requests.
 
 ```bash
-./403-bypass.sh -u https://target.com/dashboard \
+403-bypass -u https://target.com/dashboard \
   -c "session=123456789; _ga=xyz" \
   --encode
 ```
@@ -90,7 +100,7 @@ Inject specific session cookies into the bypass requests.
 Run the script against a list of URLs, passing a custom User-Agent, a JWT token, and executing all exploit modules.
 
 ```bash
-./403-bypass.sh -l admin_panels.txt \
+403-bypass -l admin_panels.txt \
   -H "Authorization: Bearer <token>" \
   -H "User-Agent: Custom-BugBounty-Agent" \
   --exploit
